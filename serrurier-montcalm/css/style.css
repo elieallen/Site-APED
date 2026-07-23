@@ -1,0 +1,867 @@
+/* ============================================================
+   Serrurier MRC Montcalm — style.css
+   Palette « Le mécanisme » : blanc acier / anthracite / rouge serrure
+   ============================================================ */
+
+:root {
+  --blanc-acier: #F4F5F7;
+  --anthracite: #16181D;
+  --rouge-serrure: #C8321E;
+  --acier: #8C929C;
+  --givre: rgba(255, 255, 255, 0.62);
+  --ligne: rgba(22, 24, 29, 0.10);
+
+  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-site: cubic-bezier(0.625, 0.05, 0, 1);
+  --rayon-panneau: 20px;
+  --nav-h: 72px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; }
+html.lenis { scroll-behavior: auto; }
+body {
+  background: var(--blanc-acier);
+  color: var(--anthracite);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+ul { padding: 0; list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::selection { background: var(--rouge-serrure); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--rouge-serrure);
+  outline-offset: 3px;
+}
+
+/* ---------- Typo utilitaire ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acier);
+  margin-bottom: 1.1rem;
+}
+
+.titre-section {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+}
+
+.section-tete { max-width: 60rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.section-tete--sombre .eyebrow { color: var(--acier); }
+
+.section-inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ---------- Panneau verre givré ---------- */
+.panneau {
+  background: rgba(255, 255, 255, 0.92); /* fallback sans backdrop-filter */
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-panneau);
+  box-shadow: 0 24px 60px -28px rgba(22, 24, 29, 0.35);
+}
+@supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
+  .panneau {
+    background: var(--givre);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    backdrop-filter: blur(24px) saturate(1.2);
+  }
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.78em 1.5em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-site), background-color 0.35s var(--ease-site),
+              color 0.35s var(--ease-site), border-color 0.35s var(--ease-site);
+}
+.btn .ic { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; }
+.btn:hover { transform: translateY(-2px); }
+.btn--grand { padding: 0.95em 1.9em; font-size: 1rem; }
+
+.btn--rouge {
+  background: var(--rouge-serrure);
+  color: #fff;
+}
+.btn--rouge:hover { background: #A72817; }
+
+.btn--fantome {
+  border-color: rgba(22, 24, 29, 0.28);
+  color: var(--anthracite);
+  background: transparent;
+}
+.btn--fantome:hover { border-color: var(--anthracite); }
+
+.btn--fantome-sombre {
+  border-color: rgba(22, 24, 29, 0.35);
+  background: var(--anthracite);
+  color: var(--blanc-acier);
+}
+.btn--fantome-sombre:hover { background: #000; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.5s var(--ease-site), border-color 0.5s var(--ease-site);
+}
+.nav.nav--solide {
+  background: rgba(244, 245, 247, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom-color: var(--ligne);
+}
+
+.nav__logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  text-decoration: none;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.nav__logo-serrurier {
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--rouge-serrure);
+}
+.nav__logo-mrc {
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: currentColor;
+}
+
+.nav__links {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+}
+.nav__links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  padding-block: 0.3em;
+}
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%; bottom: 0;
+  height: 1.5px;
+  background: var(--rouge-serrure);
+  transition: right 0.4s var(--ease-site);
+}
+.nav__links a:hover::after { right: 0; }
+
+.nav__cta { font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem; }
+
+/* Nav posée sur le hero (photo sombre) : liens clairs tant que non solide */
+.nav:not(.nav--solide) { color: var(--blanc-acier); }
+.nav:not(.nav--solide) .nav__logo-serrurier { color: #E5573F; }
+
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+}
+
+/* ============================================================
+   1. HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  color: var(--anthracite);
+}
+.hero__media,
+.hero__media .hero__img,
+.hero__media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(10, 12, 15, 0.55) 0%, rgba(10, 12, 15, 0.15) 55%, rgba(10, 12, 15, 0.35) 100%);
+}
+
+.hero__panneau {
+  position: relative;
+  z-index: 2;
+  margin-left: clamp(1.25rem, 7vw, 7rem);
+  margin-right: 1.25rem;
+  margin-block: calc(var(--nav-h) + 2rem) 4rem;
+  max-width: 680px;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+.hero__panneau .eyebrow { color: rgba(22, 24, 29, 0.6); }
+
+.hero__titre {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  margin-bottom: 1.2rem;
+}
+.hero__sous-titre {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 30em;
+  margin-bottom: 1.4rem;
+}
+.badge-avis {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rouge-serrure);
+  border: 1px solid rgba(200, 50, 30, 0.35);
+  border-radius: 999px;
+  padding: 0.45em 1em;
+  margin-bottom: 1.8rem;
+}
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.hero__scroll {
+  position: absolute;
+  bottom: 1.6rem;
+  right: clamp(1.25rem, 4vw, 3rem);
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 247, 0.75);
+  writing-mode: vertical-rl;
+}
+
+/* ============================================================
+   2. MARQUEE
+   ============================================================ */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--ligne);
+  padding-block: 0.9rem;
+  background: var(--blanc-acier);
+}
+.marquee__piste {
+  display: flex;
+  width: max-content;
+  animation: defile 36s linear infinite;
+}
+.marquee__groupe {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acier);
+  white-space: nowrap;
+}
+@keyframes defile {
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   3. SERVICES
+   ============================================================ */
+.services {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 9rem);
+  overflow: clip;
+  color: var(--blanc-acier);
+}
+.services__bg {
+  position: absolute;
+  inset: -12% 0;
+  background: url("../assets/services-bg.jpg") center / cover no-repeat, var(--anthracite);
+  will-change: transform;
+}
+.services__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 16, 19, 0.45);
+}
+.services .section-inner { position: relative; z-index: 2; }
+.services .eyebrow { color: rgba(244, 245, 247, 0.65); }
+
+.services__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+@media (max-width: 1020px) { .services__grille { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .services__grille { grid-template-columns: 1fr; } }
+
+.carte-service {
+  padding: 2rem 1.8rem;
+  color: var(--anthracite);
+  transition: transform 0.4s var(--ease-site), box-shadow 0.4s var(--ease-site);
+}
+.carte-service:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 70px -30px rgba(0, 0, 0, 0.5);
+}
+.carte-service__icone {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--anthracite);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 1.2rem;
+  transition: transform 0.4s var(--ease-site);
+}
+.carte-service:hover .carte-service__icone { transform: rotate(-8deg); }
+.carte-service h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+.carte-service p { font-size: 0.95rem; color: rgba(22, 24, 29, 0.78); }
+
+/* ============================================================
+   4. LE MÉCANISME
+   ============================================================ */
+.mecanisme {
+  background: var(--blanc-acier);
+  overflow: clip;
+}
+.mecanisme__pin {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(4rem, 7vw, 6rem);
+}
+.mecanisme__tete {
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+.mecanisme__scene {
+  position: relative;
+  width: min(1100px, 92vw);
+  margin-inline: auto;
+}
+.mecanisme__svg { width: 100%; height: auto; }
+
+.meca-trait,
+.meca-trait-fin {
+  fill: none;
+  stroke: var(--anthracite);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.meca-trait-fin { stroke-width: 1.5; stroke: var(--acier); }
+.meca-rainure { stroke-dasharray: 6 8; stroke-width: 2; stroke: var(--acier); }
+.meca-cesure {
+  stroke: var(--rouge-serrure);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 8;
+  opacity: 0.6;
+}
+.meca-goupille {
+  fill: var(--acier);
+  stroke: var(--anthracite);
+  stroke-width: 1.5;
+}
+.meca-cle-trait {
+  fill: none;
+  stroke: var(--rouge-serrure);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mecanisme__messages {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+  flex-wrap: wrap;
+}
+.mecanisme__message {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 1.9vw, 1.5rem);
+  letter-spacing: 0.01em;
+}
+@media (max-width: 640px) {
+  .mecanisme__messages {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* Voile final « déverrouillé » — ouvert par clip-path pendant la séquence */
+.mecanisme__pin { position: relative; }
+.mecanisme__fin {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none; /* activé par JS seulement */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--anthracite);
+  color: var(--blanc-acier);
+  clip-path: circle(0% at 50% 55%);
+  pointer-events: none;
+}
+html.js .mecanisme__fin { display: flex; }
+.mecanisme__fin-texte {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  letter-spacing: -0.02em;
+}
+.mecanisme__fin-sous {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acier);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .mecanisme__fin { display: none; }
+}
+
+/* ============================================================
+   5. POURQUOI NOUS (section sombre)
+   ============================================================ */
+.pourquoi {
+  background: var(--anthracite);
+  color: var(--blanc-acier);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.pourquoi__colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+@media (max-width: 860px) { .pourquoi__colonnes { grid-template-columns: 1fr; } }
+
+.pourquoi__chiffre {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 6.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.9rem;
+}
+.pourquoi__col h3 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acier);
+  margin-bottom: 0.8rem;
+}
+.pourquoi__col > p:last-child {
+  color: rgba(244, 245, 247, 0.75);
+  font-size: 0.98rem;
+}
+
+/* ============================================================
+   6. AVIS
+   ============================================================ */
+.avis {
+  background: var(--blanc-acier);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.avis__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+@media (max-width: 1020px) { .avis__grille { grid-template-columns: 1fr; max-width: 620px; } }
+
+.carte-avis { padding: 2rem 1.8rem; }
+.carte-avis__etoiles {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.1rem;
+}
+.carte-avis__etoiles svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--rouge-serrure);
+}
+.carte-avis blockquote {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
+}
+.carte-avis__auteur {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.carte-avis__auteur span {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acier);
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   7. ZONE DE SERVICE
+   ============================================================ */
+.zone {
+  background: var(--blanc-acier);
+  border-top: 1px solid var(--ligne);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.zone__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  border-top: 1px solid var(--ligne);
+  border-left: 1px solid var(--ligne);
+}
+.zone__grille li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  padding: 1.1rem 1.2rem;
+  border-right: 1px solid var(--ligne);
+  border-bottom: 1px solid var(--ligne);
+  position: relative;
+  transition: color 0.3s var(--ease-site);
+}
+.zone__grille li::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--acier);
+  margin-right: 0.7em;
+  vertical-align: middle;
+  transition: background-color 0.3s var(--ease-site);
+}
+.zone__grille li:hover::before { background: var(--rouge-serrure); }
+.zone__note {
+  margin-top: 2rem;
+  color: rgba(22, 24, 29, 0.7);
+  max-width: 46em;
+}
+
+/* ============================================================
+   8. CONTACT
+   ============================================================ */
+.contact {
+  position: relative;
+  padding-block: clamp(5rem, 9vw, 8rem);
+  overflow: clip;
+  color: var(--blanc-acier);
+}
+.contact__bg {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/hero.jpg") center / cover no-repeat, var(--anthracite);
+}
+.contact__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 16, 19, 0.5);
+}
+.contact .section-inner { position: relative; z-index: 2; }
+
+.contact__panneau {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  color: var(--anthracite);
+  text-align: center;
+}
+/* Sur verre posé sur photo sombre, les étiquettes acier manquent de
+   contraste : on les fonce. */
+.contact__panneau .eyebrow,
+.contact__panneau dt,
+.contact__panneau .contact__separateur,
+.contact__panneau .contact__form label { color: rgba(22, 24, 29, 0.66); }
+@supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
+  .contact__panneau { background: rgba(255, 255, 255, 0.72); }
+}
+.contact__titre {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  margin-bottom: 1.6rem;
+}
+.contact__tel {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  letter-spacing: -0.01em;
+  color: var(--rouge-serrure);
+  text-decoration: none;
+  line-height: 1.1;
+  margin-bottom: 1.8rem;
+  transition: transform 0.35s var(--ease-site);
+}
+.contact__tel:hover { transform: scale(1.03); }
+
+.contact__infos {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  flex-wrap: wrap;
+  margin-bottom: 2.2rem;
+  text-align: left;
+}
+.contact__infos dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acier);
+  margin-bottom: 0.3rem;
+}
+.contact__infos dd { margin: 0; font-size: 0.95rem; }
+
+.contact__separateur {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  color: var(--acier);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.contact__separateur::before,
+.contact__separateur::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ligne);
+}
+
+.contact__form {
+  display: grid;
+  gap: 1.1rem;
+  text-align: left;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.contact__form-ligne { display: grid; gap: 0.35rem; }
+.contact__form label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acier);
+}
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  border: 1px solid rgba(22, 24, 29, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.7em 0.9em;
+  font-size: 0.98rem;
+  transition: border-color 0.3s var(--ease-site);
+}
+.contact__form input:focus,
+.contact__form textarea:focus {
+  outline: none;
+  border-color: var(--rouge-serrure);
+}
+.contact__form button { justify-self: start; }
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.footer {
+  background: var(--anthracite);
+  color: var(--blanc-acier);
+  padding-block: 3rem;
+  border-top: 1px solid rgba(244, 245, 247, 0.08);
+}
+.footer__inner {
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+}
+.footer__nom {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.footer__nom em {
+  font-style: normal;
+  text-transform: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--acier);
+}
+.footer__coordonnees,
+.footer__credit {
+  font-size: 0.85rem;
+  color: rgba(244, 245, 247, 0.65);
+}
+.footer__coordonnees a { color: var(--blanc-acier); text-decoration-color: var(--rouge-serrure); }
+.footer__credit a { color: rgba(244, 245, 247, 0.85); }
+
+/* ============================================================
+   BOUTON D'APPEL STICKY (mobile)
+   ============================================================ */
+.appel-sticky {
+  position: fixed;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  gap: 0.55em;
+  background: var(--rouge-serrure);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.9em 2.2em;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px -8px rgba(200, 50, 30, 0.55);
+  transition: transform 0.45s var(--ease-site), opacity 0.45s var(--ease-site);
+}
+.appel-sticky .ic { width: 1.1em; height: 1.1em; fill: currentColor; }
+
+@media (max-width: 860px) {
+  .appel-sticky { display: inline-flex; }
+  /* JS masque le bouton tant que le hero est visible */
+  html.js .appel-sticky.appel-sticky--cache {
+    transform: translateX(-50%) translateY(140%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ============================================================
+   PAGE MERCI
+   ============================================================ */
+.page-merci {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--anthracite) url("../assets/hero.jpg") center / cover no-repeat;
+}
+.merci__panneau {
+  max-width: 560px;
+  margin: 2rem 1.25rem;
+  padding: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+}
+.merci__texte { margin-block: 1.2rem 1.6rem; }
+.merci__retour {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   ÉTATS D'ANIMATION (activés seulement quand html.js)
+   ============================================================ */
+/* html.anim n'est posé que si GSAP est chargé ET motion permis */
+html.anim .hero__titre { visibility: hidden; }
+.hero__titre .ligne-masque { overflow: clip; display: block; }
+
+/* ============================================================
+   prefers-reduced-motion — tout est statique
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__piste { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html.js [data-reveal] { opacity: 1; }
+}

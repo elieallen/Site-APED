@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toiture Boréale — Concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --anthracite: #23272B;
+    --anthracite-2: #191C1F;
+    --chantier: #E8681A;
+    --paper: #F2F1EF;
+    --ink: #22262A;
+    --mut: #6E7780;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); background: var(--paper); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { font-family: "Archivo", sans-serif; line-height: 1.05; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(35,39,43,0.97); color: #fff; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .brand span { color: var(--chantier); }
+  nav ul { display: flex; gap: 36px; list-style: none; font-size: 14.5px; font-weight: 500; color: #C7CDD3; }
+  .cta { background: var(--chantier); color: #fff; font-weight: 600; font-size: 14.5px; padding: 12px 22px; border-radius: 6px; }
+
+  /* Hero */
+  header { background: linear-gradient(180deg, var(--anthracite) 0%, var(--anthracite-2) 100%); color: #fff; position: relative; overflow: hidden; }
+  header .wrap { padding-top: 84px; padding-bottom: 96px; position: relative; z-index: 1; }
+  .kicker { color: var(--chantier); font-weight: 600; font-size: 13.5px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
+  header h1 { font-size: 64px; font-weight: 800; max-width: 13ch; letter-spacing: -0.015em; }
+  header p.lead { color: #B9C2CA; font-size: 19px; max-width: 46ch; margin: 24px 0 36px; }
+  .btn-row { display: flex; gap: 14px; align-items: center; }
+  .btn-main { background: var(--chantier); color: #fff; font-weight: 700; padding: 17px 32px; border-radius: 6px; font-size: 16px; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.35); color: #fff; font-weight: 500; padding: 16px 26px; border-radius: 6px; font-size: 15px; }
+  .roofs { position: absolute; right: -40px; bottom: 0; width: 560px; height: 340px; z-index: 0; opacity: 0.9; }
+
+  /* Bande confiance */
+  .trust { background: var(--chantier); color: #fff; }
+  .trust .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; font-weight: 600; font-size: 15px; }
+  .trust b { font-size: 17px; }
+
+  /* Services */
+  section.services { padding: 88px 0 96px; }
+  .services h2 { font-size: 40px; font-weight: 700; margin-bottom: 12px; }
+  .services .sub { color: var(--mut); margin-bottom: 48px; max-width: 52ch; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #fff; border-radius: 10px; padding: 34px 30px 38px; box-shadow: 0 10px 30px -18px rgba(25,28,31,0.25); }
+  .icon { width: 52px; height: 52px; border-radius: 8px; background: rgba(232,104,26,0.12); display: grid; place-items: center; margin-bottom: 22px; }
+  .icon svg { width: 26px; height: 26px; stroke: var(--chantier); fill: none; stroke-width: 2; }
+  .card h3 { font-size: 21px; font-weight: 700; margin-bottom: 10px; }
+  .card p { color: var(--mut); font-size: 15.5px; }
+
+  /* Avis */
+  .avis { background: var(--anthracite); color: #fff; padding: 72px 0 78px; }
+  .stars { color: var(--chantier); font-size: 22px; letter-spacing: 4px; margin-bottom: 18px; }
+  .avis blockquote { font-family: "Archivo", sans-serif; font-size: 30px; font-weight: 500; max-width: 30ch; line-height: 1.3; }
+  .avis .who { color: #9AA5AE; margin-top: 18px; font-size: 15px; }
+
+  footer { background: var(--anthracite-2); color: #8D97A0; padding: 40px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; }
+  footer .brand { color: #fff; font-size: 16px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <div class="brand">Toiture <span>Boréale</span></div>
+      <ul><li>Services</li><li>Réalisations</li><li>À propos</li><li>Contact</li></ul>
+      <div class="cta">Estimation gratuite</div>
+    </div>
+  </nav>
+
+  <header>
+    <svg class="roofs" viewBox="0 0 560 340" aria-hidden="true">
+      <polygon points="40,340 190,180 340,340" fill="rgba(232,104,26,0.16)"/>
+      <polygon points="180,340 330,140 480,340" fill="rgba(232,104,26,0.30)"/>
+      <polygon points="320,340 460,200 600,340" fill="rgba(255,255,255,0.08)"/>
+      <rect x="313" y="215" width="14" height="46" fill="rgba(232,104,26,0.55)"/>
+    </svg>
+    <div class="wrap">
+      <p class="kicker">Couvreur certifié · Mauricie</p>
+      <h1>Votre toit, protégé pour 25 ans.</h1>
+      <p class="lead">Bardeaux, membrane élastomère et toits plats commerciaux. Travail garanti, chantier impeccable, échéancier respecté.</p>
+      <div class="btn-row">
+        <div class="btn-main">Estimation gratuite</div>
+        <div class="btn-ghost">Urgence 24 h</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust">
+    <div class="wrap">
+      <span><b>25 ans</b> de garantie</span>
+      <span><b>480+</b> toitures réalisées</span>
+      <span><b>RBQ</b> licence complète</span>
+      <span><b>4,9★</b> sur Google</span>
+    </div>
+  </div>
+
+  <section class="services">
+    <div class="wrap">
+      <h2>Nos services</h2>
+      <p class="sub">Trois spécialités, un même standard : un toit durable posé par des couvreurs d'expérience.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v9h12v-9"/></svg></div>
+          <h3>Bardeaux d'asphalte</h3>
+          <p>Réfection complète avec membranes de protection et ventilation optimisée.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="8"/><path d="M4 10l2-4h12l2 4"/></svg></div>
+          <h3>Toit plat commercial</h3>
+          <p>Membrane élastomère deux couches, drains et solins refaits selon le code.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v10M12 13l-4-4M12 13l4-4"/><path d="M5 21h14"/></svg></div>
+          <h3>Réparation d'urgence</h3>
+          <p>Infiltration, bardeaux arrachés, glace : intervention rapide, 24 h sur 24.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis">
+    <div class="wrap">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Toit refait en deux jours, terrain plus propre qu'à leur arrivée. On recommande sans hésiter. »</blockquote>
+      <p class="who">— M. Tremblay, Shawinigan · avis Google vérifié</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand">TOITURE BORÉALE</div>
+      <span>Estimation gratuite partout en Mauricie — (819) 555-0199</span>
+    </div>
+  </footer>
+</body>
+</html>

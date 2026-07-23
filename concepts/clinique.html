@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinique Mouvement+ — Concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --sauge: #5F7D69;
+    --sauge-2: #47614F;
+    --pale: #EFF4F0;
+    --blanc: #FFFFFF;
+    --ink: #27332B;
+    --mut: #74857B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; background: var(--blanc); color: var(--ink); font-size: 17px; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Sora", sans-serif; letter-spacing: -0.015em; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  nav { border-bottom: 1px solid rgba(39,51,43,0.08); background: #fff; }
+  nav .wrap { height: 74px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: "Sora", sans-serif; font-weight: 700; font-size: 20px; }
+  .brand span { color: var(--sauge); }
+  nav ul { display: flex; gap: 34px; list-style: none; font-size: 14.5px; font-weight: 500; color: var(--mut); }
+  .rdv { background: var(--sauge); color: #fff; border-radius: 10px; padding: 12px 24px; font-size: 14.5px; font-weight: 600; }
+
+  header { background: linear-gradient(180deg, #FBFDFB, var(--pale)); }
+  header .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+  .kicker { color: var(--sauge); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
+  header h1 { font-size: 56px; font-weight: 700; line-height: 1.06; }
+  header p.lead { color: var(--mut); font-size: 18.5px; max-width: 44ch; margin: 22px 0 32px; }
+  .badges { display: flex; gap: 10px; margin-bottom: 34px; }
+  .badge { border: 1px solid rgba(95,125,105,0.4); color: var(--sauge-2); font-size: 13px; font-weight: 500; border-radius: 999px; padding: 7px 16px; }
+  .btn-main { display: inline-block; background: var(--sauge); color: #fff; font-weight: 600; padding: 16px 32px; border-radius: 12px; font-size: 16px; box-shadow: 0 14px 30px -14px rgba(95,125,105,0.55); }
+
+  /* Bloc rendez-vous */
+  .booking { background: #fff; border-radius: 20px; box-shadow: 0 24px 60px -30px rgba(39,51,43,0.35); padding: 30px 30px 34px; }
+  .booking h3 { font-size: 19px; margin-bottom: 4px; }
+  .booking .note { color: var(--mut); font-size: 14px; margin-bottom: 20px; }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px; }
+  .day { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--mut); text-transform: uppercase; letter-spacing: 0.06em; }
+  .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .slot { border: 1px solid rgba(39,51,43,0.14); border-radius: 9px; text-align: center; padding: 11px 0; font-size: 14px; font-weight: 500; color: var(--ink); background: #fff; }
+  .slot.full { background: var(--sauge); border-color: var(--sauge); color: #fff; }
+  .slot.off { opacity: 0.35; }
+  .booking .cta { margin-top: 20px; text-align: center; background: var(--sauge-2); color: #fff; border-radius: 10px; padding: 14px 0; font-weight: 600; font-size: 15px; }
+
+  section.soins { padding: 84px 0 90px; }
+  .soins h2 { font-size: 38px; font-weight: 700; margin-bottom: 10px; }
+  .soins .sub { color: var(--mut); margin-bottom: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .soin { background: var(--pale); border-radius: 16px; padding: 30px 28px 32px; }
+  .pict { width: 50px; height: 50px; border-radius: 12px; background: #fff; display: grid; place-items: center; margin-bottom: 20px; }
+  .pict svg { width: 26px; height: 26px; stroke: var(--sauge); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .soin h3 { font-size: 20px; margin-bottom: 8px; }
+  .soin p { color: var(--mut); font-size: 15px; }
+
+  .pro { background: var(--sauge-2); color: #fff; padding: 66px 0; }
+  .pro .wrap { display: flex; align-items: center; gap: 36px; }
+  .avatar { width: 108px; height: 108px; border-radius: 50%; background: var(--sauge); display: grid; place-items: center; font-family: "Sora"; font-size: 34px; font-weight: 700; flex: none; }
+  .pro h3 { font-size: 26px; margin-bottom: 6px; }
+  .pro p { color: rgba(255,255,255,0.78); max-width: 60ch; font-size: 16px; }
+
+  footer { background: #fff; border-top: 1px solid rgba(39,51,43,0.08); padding: 38px 0; font-size: 14px; color: var(--mut); }
+  footer .wrap { display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <div class="brand">Mouvement<span>+</span></div>
+      <ul><li>Soins</li><li>Équipe</li><li>Tarifs</li><li>Contact</li></ul>
+      <div class="rdv">Prendre rendez-vous</div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <div>
+        <p class="kicker">Physiothérapie · Shawinigan</p>
+        <h1>Bougez sans douleur.</h1>
+        <p class="lead">Évaluation en 48 h, plans de traitement clairs et suivis qui avancent. Votre corps sait bouger — on l'aide à s'en souvenir.</p>
+        <div class="badges"><span class="badge">Assurances acceptées</span><span class="badge">Reçus instantanés</span><span class="badge">Stationnement gratuit</span></div>
+        <div class="btn-main">Réserver une évaluation</div>
+      </div>
+      <div class="booking">
+        <h3>Prochaines disponibilités</h3>
+        <p class="note">Semaine du 6 juillet — durée 45 min</p>
+        <div class="days"><span class="day">Lun</span><span class="day">Mar</span><span class="day">Mer</span><span class="day">Jeu</span><span class="day">Ven</span></div>
+        <div class="slots">
+          <span class="slot">8 h</span><span class="slot full">8 h</span><span class="slot">8 h</span><span class="slot off">—</span><span class="slot">8 h</span>
+          <span class="slot full">9 h 30</span><span class="slot">9 h 30</span><span class="slot full">9 h 30</span><span class="slot">9 h 30</span><span class="slot full">9 h 30</span>
+          <span class="slot">11 h</span><span class="slot off">—</span><span class="slot">11 h</span><span class="slot">11 h</span><span class="slot">11 h</span>
+          <span class="slot">13 h 30</span><span class="slot">13 h 30</span><span class="slot full">13 h 30</span><span class="slot">13 h 30</span><span class="slot off">—</span>
+        </div>
+        <div class="cta">Voir toutes les plages</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="soins">
+    <div class="wrap">
+      <h2>Nos soins</h2>
+      <p class="sub">Une approche active, appuyée sur l'évidence, adaptée à votre réalité.</p>
+      <div class="grid">
+        <div class="soin">
+          <div class="pict"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6l-4 6M12 14l4 6M12 9l5 2M12 9 7 11"/></svg></div>
+          <h3>Physiothérapie sportive</h3>
+          <p>Retour au jeu progressif, prévention des récidives, réathlétisation.</p>
+        </div>
+        <div class="soin">
+          <div class="pict"><svg viewBox="0 0 24 24"><path d="M5 12h4l2-5 3 9 2-4h3"/></svg></div>
+          <h3>Réadaptation post-op</h3>
+          <p>Protocoles coordonnés avec votre chirurgien, du jour 1 à la pleine autonomie.</p>
+        </div>
+        <div class="soin">
+          <div class="pict"><svg viewBox="0 0 24 24"><path d="M12 21c-5-3.5-8-6.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 3.5-3 6.5-8 10Z"/></svg></div>
+          <h3>Douleur chronique</h3>
+          <p>Reprendre le contrôle par l'exercice gradué et l'éducation à la douleur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pro">
+    <div class="wrap">
+      <div class="avatar">CB</div>
+      <div>
+        <h3>Camille Bergeron, pht.</h3>
+        <p>12 ans d'expérience en clinique sportive et post-opératoire. Formée en thérapie manuelle avancée et en réathlétisation. « Mon travail : que vous n'ayez plus besoin de moi. »</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span><b style="color:var(--ink)">Clinique Mouvement+</b> · Lun–Ven 7 h à 19 h</span>
+      <span>1450, 5e Rue, Shawinigan · (819) 555-0142</span>
+    </div>
+  </footer>
+</body>
+</html>
